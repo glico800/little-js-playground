@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <!-- タブや共有カードでは「JS」とだけ名乗る。何のJSかは、開いてのお楽しみ -->
+  <title>Little JS Playground</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 検索避け：本物の JavaScript playground を探している人の邪魔をしない -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="小さなJSの遊び場です。">
+  <!-- SNSなどで共有したときのカード。何のJSかを開くまで伏せるため、画像はあえて付けない -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Little JS Playground">
+  <meta property="og:description" content="小さなJSの遊び場です。">
+  <meta property="og:url" content="https://glico800.github.io/little-js-playground/">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#a9d8dc">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 庭・餌台・文鳥は、ぜんぶこの1枚の canvas に描く -->
+  <canvas id="garden" aria-hidden="true"></canvas>
+
+  <!-- 画面の題名で、JS = Java Sparrow（文鳥）だとわかる -->
+  <h1>Little JavaSparrow <span>Playground</span></h1>
+
+  <!-- 餌台の上に重ねる透明なボタン（main.js が4つ作る） -->
+  <div id="feeders"></div>
+
+  <!-- 最初にタップするまで出しておく案内 -->
+  <p id="hint">餌台をタップしてみてね</p>
+
+  <!-- 種類一覧へのリンク。芝生にまぎれて、気づく人だけ気づく -->
+  <button id="open-list" type="button">種類一覧</button>
+
+  <!-- 種類一覧のポップアップ（中身は list.js が作る） -->
+  <dialog id="list" aria-labelledby="list-title">
+    <div class="sheet">
+      <button class="close" type="button" aria-label="閉じる">×</button>
+      <h2 id="list-title">ここに来る子たち</h2>
+      <ul></ul>
+      <p>これで全部です。</p>
+    </div>
+  </dialog>
+
+  <!-- 読み込む順番が大事：文鳥の絵 → 庭の絵 → 本体 → 一覧 -->
+  <script src="bird.js"></script>
+  <script src="garden.js"></script>
+  <script src="main.js"></script>
+  <script src="list.js"></script>
+</body>
+</html>

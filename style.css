@@ -1,0 +1,126 @@
+/* 画面いっぱいに庭を広げる。スクロールはしない */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #8dbb6c;
+  color: #35502f;
+  font-family: ui-rounded, "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#garden {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+h1 {
+  position: fixed;
+  right: 18px;
+  top: 14px;
+  margin: 0;
+  font-size: clamp(13px, 4.3vw, 17px);
+  font-weight: 700;
+  color: #2f5a5e;
+  line-height: 1.3;
+  text-align: right;
+  pointer-events: none;
+}
+/* 縦長の画面では葉っぱに重ならないよう2行にする */
+@media (max-width: 600px) { h1 span { display: block; } }
+
+/* 餌台のボタン。見た目は透明で、タップの受け皿だけをする */
+#feeders button {
+  position: fixed;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation; /* 連打してもズームしない */
+}
+#feeders button:focus-visible { outline: 4px solid #fff; }
+
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 9px 20px;
+  border-radius: 99px;
+  background: #fffaf0;
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity .5s;
+}
+#hint.hide { opacity: 0; }
+
+/* ---------- 種類一覧 ---------- */
+/* わざと芝生に近い色にして、見えづらくしてある。押せる範囲は広め */
+#open-list {
+  position: fixed;
+  left: 22px;    /* 端に寄せすぎると、スマホの角やバーで見切れる */
+  bottom: 72px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: #5f8f42;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+#open-list:focus-visible, .close:focus-visible { outline: 3px solid #fff; border-radius: 12px; }
+
+#list {
+  width: min(372px, calc(100vw - 28px));
+  max-height: calc(100% - 28px);
+  padding: 0;
+  border: 5px solid #7a4f31; /* 餌台の札とおそろい */
+  border-radius: 20px;
+  background: #fff6df;
+  color: #4a3222;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#list::backdrop { background: rgba(38, 62, 34, .5); }
+#list[open] { animation: pop .28s cubic-bezier(.2, 1.4, .5, 1); }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #list[open] { animation: none; } }
+
+.sheet { position: relative; padding: 18px 12px 16px; text-align: center; }
+.sheet h2 { margin: 0 40px 12px; font-size: 18px; }
+.sheet p { margin: 14px 0 0; font-size: 13px; }
+.sheet ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sheet li { display: flex; flex-direction: column; align-items: center; font-size: 12px; font-weight: 700; }
+.sheet canvas { width: 92px; height: 74px; margin-bottom: 5px; }
+.sheet small { margin-top: 2px; font-size: 11px; font-weight: 400; color: #8a5a35; }
+
+.close {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 26px/1 sans-serif;
+  cursor: pointer;
+}

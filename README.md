@@ -1,2 +1,18 @@
-# little-js-playground
-Little JS Playground
+# Little JS Playground
+
+JS = **J**ava **S**parrow（文鳥）。JavaScript は動かせません。ただの鳥の遊び場です。
+
+- 餌台をタップすると、文鳥が2〜3羽飛んできます（1台に5羽まで）
+- 餌台の札には、今いる文鳥の数が出ます
+- ごくたまに、文鳥ではない「JS」がまぎれてきます。文鳥ではないので、数は NaN になります
+- たまに、`" "` で囲まれた文鳥もまぎれてきます。数ではなく文字列なので、1 + "1" は "11" になります
+
+## ファイル
+
+- `index.html` … 画面の骨組み
+- `bird.js` … 文鳥とJSの絵（種類を増やすときは `BIRD_TYPES`）
+- `garden.js` … 庭と餌台の絵
+- `main.js` … 動き（数字の調整は `CONFIG`）
+- `list.js` … 種類一覧のポップアップ（左下の目立たないリンクから開く）
+
+素の HTML / CSS / JavaScript だけで、ビルドは不要です。
